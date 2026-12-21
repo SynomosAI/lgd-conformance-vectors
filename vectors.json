@@ -1,0 +1,382 @@
+{
+  "schema": "lgd-conformance-vector-suite/0.1",
+  "suite": "lgd-lab-c1",
+  "version": "2026.12.21",
+  "base_receipt": "lgd-lab/lab-v0/receipts/LAB-20261219-0001.json",
+  "gate_order": ["receipt_integrity", "scope_match", "evidence_level", "independence", "freshness"],
+  "outcome_precedence": ["REFUSE", "NOT EVALUABLE", "STALE", "ALLOW"],
+  "note": "A vector declares the expected outcome and the expected first blocking gate. When a gate blocks, every later gate must be reported NOT_EVALUATED — not as a second refusal. Nine of the fifteen negative vectors are the negative ones that matter: an invalid request must not be accepted.",
+  "vectors": [
+    {
+      "id": "C1-A01",
+      "kind": "positive",
+      "intent": "baseline: the sealed receipt satisfies a minimal requirement for its own subject",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A01",
+        "claim": "LAB-20261219-0001 supports this internal review before the stated date",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {"subject": {"project_id": "SynomosAI/open-review-bench"}}
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A02",
+      "kind": "positive",
+      "intent": "no structured scope declared means the scope gate passes and says so",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A02",
+        "required_evidence_level": "E1",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A03",
+      "kind": "positive",
+      "intent": "a requirement at E0 is satisfied by an E2 receipt",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A03",
+        "required_evidence_level": "E0",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-20"
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A04",
+      "kind": "positive",
+      "intent": "boundary: as_of exactly equal to valid_until is inside the window",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A04",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-31",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A05",
+      "kind": "positive",
+      "intent": "a far window does not, by itself, create staleness",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A05",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-21",
+        "valid_until": "2027-06-30"
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A06",
+      "kind": "positive",
+      "intent": "two declared scope fields both match the receipt",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A06",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {
+          "subject": {
+            "project_id": "SynomosAI/open-review-bench",
+            "commit_sha": "3aeca12d50780e8c33d7b76586f484e1ea352eb7"
+          }
+        }
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A07",
+      "kind": "positive",
+      "intent": "a non-independent receipt passes when independence is not required",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A07",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {"origin": "ORB"}
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A08",
+      "kind": "positive",
+      "intent": "the claim wording lives in the requirement, not in the receipt, and does not affect the outcome",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A08",
+        "claim": "a differently worded claim over the same receipt and the same gates",
+        "required_evidence_level": "E1",
+        "require_independent": false,
+        "as_of": "2026-12-19",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A09",
+      "kind": "positive",
+      "intent": "scope may name any receipt field, including nested instrument fields",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A09",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {"instrument": {"rule_version": "uc30-record/1.1"}}
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+    {
+      "id": "C1-A10",
+      "kind": "positive",
+      "intent": "the same receipt may support a second, narrower claim without being re-run",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-A10",
+        "claim": "the recorded run reports 73 of 73 PASS at the recorded commit",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {
+          "subject": {"project_id": "SynomosAI/open-review-bench"},
+          "counts": {"PASS": 73}
+        }
+      },
+      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+    },
+
+    {
+      "id": "C1-R01",
+      "kind": "negative",
+      "intent": "an unsealed receipt cannot be evaluated; it is not a pass and not a refusal",
+      "receipt_ops": [{"op": "delete", "path": ["integrity"]}],
+      "requirement": {
+        "claim_id": "C1-R01",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {"subject": {"project_id": "SynomosAI/open-review-bench"}}
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "receipt_integrity"}
+    },
+    {
+      "id": "C1-R02",
+      "kind": "negative",
+      "intent": "changing the claim text after sealing breaks the digest: refuse, do not argue",
+      "receipt_ops": [{"op": "set", "path": ["claim"], "value": "ORB acceptance: 73 stations, summary PASS at a different commit"}],
+      "requirement": {
+        "claim_id": "C1-R02",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "REFUSE", "first_blocking_gate": "receipt_integrity"}
+    },
+    {
+      "id": "C1-R03",
+      "kind": "negative",
+      "intent": "raising the pass count after sealing is the classic invalid-accepted failure",
+      "receipt_ops": [{"op": "set", "path": ["counts", "PASS"], "value": 74}],
+      "requirement": {
+        "claim_id": "C1-R03",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "REFUSE", "first_blocking_gate": "receipt_integrity"}
+    },
+    {
+      "id": "C1-R04",
+      "kind": "negative",
+      "intent": "a mutated signature is refused, even when every other field is untouched",
+      "receipt_ops": [{"op": "set", "path": ["integrity", "signature", "signature"], "value": "BWCrzFQC7RnTz84oLx0PCRhP+w2pt5rtb2LaZj5xgiGnJ7E+wrjJc6jj+gCCjD/pPM7VISB80fupiXp4Tf8eDg=="}],
+      "requirement": {
+        "claim_id": "C1-R04",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "REFUSE", "first_blocking_gate": "receipt_integrity"}
+    },
+    {
+      "id": "C1-R05",
+      "kind": "negative",
+      "intent": "upgrading the evidence level in an unsealed copy is refused before the level gate is even reached — this is the precedence case",
+      "receipt_ops": [{"op": "set", "path": ["evidence_level"], "value": "E4"}],
+      "requirement": {
+        "claim_id": "C1-R05",
+        "required_evidence_level": "E4",
+        "require_independent": true,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "REFUSE", "first_blocking_gate": "receipt_integrity"}
+    },
+    {
+      "id": "C1-R06",
+      "kind": "negative",
+      "intent": "a scope field whose value differs cannot be resolved by argument",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R06",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {"subject": {"commit_sha": "0000000000000000000000000000000000000000"}}
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "scope_match"}
+    },
+    {
+      "id": "C1-R07",
+      "kind": "negative",
+      "intent": "a scope field the receipt does not carry leaves the claim unevaluated, not refused",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R07",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {"subject": {"region": "eu-west-1"}}
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "scope_match"}
+    },
+    {
+      "id": "C1-R08",
+      "kind": "negative",
+      "intent": "an empty scope object is a declaration error, not a wildcard",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R08",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31",
+        "scope": {}
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "scope_match"}
+    },
+    {
+      "id": "C1-R09",
+      "kind": "negative",
+      "intent": "absence of evidence at the required level is not a pass",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R09",
+        "required_evidence_level": "E3",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "evidence_level"}
+    },
+    {
+      "id": "C1-R10",
+      "kind": "negative",
+      "intent": "an E2 receipt never satisfies an E4 requirement, however it is phrased",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R10",
+        "claim": "this receipt is independent and externally reviewed",
+        "required_evidence_level": "E4",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "evidence_level"}
+    },
+    {
+      "id": "C1-R11",
+      "kind": "negative",
+      "intent": "an unrecognised evidence level must not be coerced to a pass",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R11",
+        "required_evidence_level": "E9",
+        "require_independent": false,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "evidence_level"}
+    },
+    {
+      "id": "C1-R12",
+      "kind": "negative",
+      "intent": "requiring an independent run when the receipt declares a maintainer run",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R12",
+        "required_evidence_level": "E2",
+        "require_independent": true,
+        "as_of": "2026-12-20",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "independence"}
+    },
+    {
+      "id": "C1-R13",
+      "kind": "negative",
+      "intent": "an answer outside its window is STALE, which is neither a pass nor a refusal",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R13",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2027-01-15",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "STALE", "first_blocking_gate": "freshness"}
+    },
+    {
+      "id": "C1-R14",
+      "kind": "negative",
+      "intent": "a timestamp that is not an ISO date leaves freshness unevaluated rather than assumed current",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R14",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20T09:00:00Z",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "freshness"}
+    },
+    {
+      "id": "C1-R15",
+      "kind": "negative",
+      "intent": "omitting the window must not default to 'still valid'",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R15",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20"
+      },
+      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "freshness"}
+    }
+  ]
+}

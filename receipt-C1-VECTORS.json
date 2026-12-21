@@ -1,0 +1,1084 @@
+{
+  "what": "C1 conformance vector suite run (LGD Lab four-value gate)",
+  "suite": "lgd-lab-c1",
+  "suite_version": "2026.12.21",
+  "when_utc": "2026-12-21T02:00:41Z",
+  "python": "3.13.16",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "base_receipt": "LAB-20261219-0001.json",
+  "base_receipt_sha256": "01d330ac6f5a87387dc20d0319f83074549a4665c5155a2875fa3c016c649244",
+  "vectors_file_sha256": "f3f989289bc4eecd5414d1647a83491444e7ba5c3ab43d08491bc8ba4c603acc",
+  "gate_order": [
+    "receipt_integrity",
+    "scope_match",
+    "evidence_level",
+    "independence",
+    "freshness"
+  ],
+  "counts": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "positive": 10,
+    "negative": 15
+  },
+  "failed_ids": [],
+  "result": "ALL VECTORS AS EXPECTED",
+  "not_claimed": [
+    "this run is same-operator (E1); it is not an outsider rerun",
+    "passing these vectors is not a certification, not an accreditation, and not a conformance claim about any product",
+    "the suite tests one gate implementation against declared expectations; it does not prove the expectations are the right ones"
+  ],
+  "rows": [
+    {
+      "id": "C1-A01",
+      "kind": "positive",
+      "intent": "baseline: the sealed receipt satisfies a minimal requirement for its own subject",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A02",
+      "kind": "positive",
+      "intent": "no structured scope declared means the scope gate passes and says so",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A03",
+      "kind": "positive",
+      "intent": "a requirement at E0 is satisfied by an E2 receipt",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A04",
+      "kind": "positive",
+      "intent": "boundary: as_of exactly equal to valid_until is inside the window",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A05",
+      "kind": "positive",
+      "intent": "a far window does not, by itself, create staleness",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A06",
+      "kind": "positive",
+      "intent": "two declared scope fields both match the receipt",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A07",
+      "kind": "positive",
+      "intent": "a non-independent receipt passes when independence is not required",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A08",
+      "kind": "positive",
+      "intent": "the claim wording lives in the requirement, not in the receipt, and does not affect the outcome",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A09",
+      "kind": "positive",
+      "intent": "scope may name any receipt field, including nested instrument fields",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-A10",
+      "kind": "positive",
+      "intent": "the same receipt may support a second, narrower claim without being re-run",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R01",
+      "kind": "negative",
+      "intent": "an unsealed receipt cannot be evaluated; it is not a pass and not a refusal",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "receipt_integrity"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "receipt_integrity",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "scope_match",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R02",
+      "kind": "negative",
+      "intent": "changing the claim text after sealing breaks the digest: refuse, do not argue",
+      "expected": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity"
+      },
+      "observed": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "FAIL"
+          },
+          {
+            "name": "scope_match",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R03",
+      "kind": "negative",
+      "intent": "raising the pass count after sealing is the classic invalid-accepted failure",
+      "expected": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity"
+      },
+      "observed": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "FAIL"
+          },
+          {
+            "name": "scope_match",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R04",
+      "kind": "negative",
+      "intent": "a mutated signature is refused, even when every other field is untouched",
+      "expected": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity"
+      },
+      "observed": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "FAIL"
+          },
+          {
+            "name": "scope_match",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R05",
+      "kind": "negative",
+      "intent": "upgrading the evidence level in an unsealed copy is refused before the level gate is even reached — this is the precedence case",
+      "expected": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity"
+      },
+      "observed": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "FAIL"
+          },
+          {
+            "name": "scope_match",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R06",
+      "kind": "negative",
+      "intent": "a scope field whose value differs cannot be resolved by argument",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R07",
+      "kind": "negative",
+      "intent": "a scope field the receipt does not carry leaves the claim unevaluated, not refused",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R08",
+      "kind": "negative",
+      "intent": "an empty scope object is a declaration error, not a wildcard",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R09",
+      "kind": "negative",
+      "intent": "absence of evidence at the required level is not a pass",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R10",
+      "kind": "negative",
+      "intent": "an E2 receipt never satisfies an E4 requirement, however it is phrased",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R11",
+      "kind": "negative",
+      "intent": "an unrecognised evidence level must not be coerced to a pass",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R12",
+      "kind": "negative",
+      "intent": "requiring an independent run when the receipt declares a maintainer run",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "independence"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "independence",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "NOT_EVALUATED"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R13",
+      "kind": "negative",
+      "intent": "an answer outside its window is STALE, which is neither a pass nor a refusal",
+      "expected": {
+        "outcome": "STALE",
+        "first_blocking_gate": "freshness"
+      },
+      "observed": {
+        "outcome": "STALE",
+        "first_blocking_gate": "freshness",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "FAIL"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R14",
+      "kind": "negative",
+      "intent": "a timestamp that is not an ISO date leaves freshness unevaluated rather than assumed current",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R15",
+      "kind": "negative",
+      "intent": "omitting the window must not default to 'still valid'",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    }
+  ]
+}
