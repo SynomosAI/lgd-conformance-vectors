@@ -1,6 +1,5 @@
 {
   "schema": "lgd-redteam-it/0.1",
-  "lab_dir": "D:\\deepseek-harness\\default-workspace\\publish\\lgd-lab\\lab-v0",
   "base_receipt": "LAB-20261219-0001.json",
   "key_id": "lab-demo-20261220",
   "evidence_class": "self-run, same operator (E1); not an outsider red team",
@@ -186,5 +185,7 @@
       "match": true
     }
   ],
-  "mismatch": 3
+  "mismatch": 3,
+  "lab_checkout": "LGD_LAB_DIR (path omitted from the published run)",
+  "redaction": "The run itself was not repeated for this file. Only the checkout path was removed after publication review; attack results, expectations and the mismatch count are exactly as produced by the v1.0 gate."
 }

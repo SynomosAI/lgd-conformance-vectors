@@ -19,10 +19,13 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LAB = Path(os.environ.get(
-    "LGD_LAB_DIR",
-    r"D:\deepseek-harness\default-workspace\publish\lgd-lab\lab-v0",
-))
+_env_lab = os.environ.get("LGD_LAB_DIR", "").strip()
+if not _env_lab:
+    print("set LGD_LAB_DIR to the lab-v0 checkout, e.g.\n"
+          "  LGD_LAB_DIR=/path/to/lgd-lab/lab-v0 python run_redteam.py",
+          file=sys.stderr)
+    raise SystemExit(2)
+LAB = Path(_env_lab)
 sys.path.insert(0, str(LAB))
 
 import claim_outcome  # noqa: E402
@@ -278,7 +281,7 @@ def main() -> int:
 
     payload = {
         "schema": "lgd-redteam-it/0.1",
-        "lab_dir": str(LAB),
+        "lab_checkout": "LGD_LAB_DIR (path omitted from the published run)",
         "base_receipt": BASE_RECEIPT.name,
         "key_id": KEY_ID,
         "evidence_class": "self-run, same operator (E1); not an outsider red team",

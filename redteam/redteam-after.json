@@ -1,6 +1,6 @@
 {
   "schema": "lgd-redteam-it/0.1",
-  "lab_dir": "D:\\deepseek-harness\\default-workspace\\publish\\lgd-lab\\lab-v0",
+  "lab_checkout": "LGD_LAB_DIR (path omitted from the published run)",
   "base_receipt": "LAB-20261219-0001.json",
   "key_id": "lab-demo-20261220",
   "evidence_class": "self-run, same operator (E1); not an outsider red team",
