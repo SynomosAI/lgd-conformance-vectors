@@ -14,12 +14,19 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 import platform
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LAB = Path(r"D:\deepseek-harness\default-workspace\publish\lgd-lab\lab-v0")
+_env_lab = os.environ.get("LGD_LAB_DIR", "").strip()
+if not _env_lab:
+    print("set LGD_LAB_DIR to the lab-v0 checkout, e.g.\n"
+          "  LGD_LAB_DIR=/path/to/lgd-lab/lab-v0 python run_vectors.py",
+          file=sys.stderr)
+    raise SystemExit(2)
+LAB = Path(_env_lab)
 if str(LAB) not in sys.path:
     sys.path.insert(0, str(LAB))
 from claim_outcome import GATE_ORDER, evaluate_claim  # noqa: E402

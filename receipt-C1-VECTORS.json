@@ -2,7 +2,7 @@
   "what": "C1 conformance vector suite run (LGD Lab four-value gate)",
   "suite": "lgd-lab-c1",
   "suite_version": "2026.12.21-v1.1",
-  "when_utc": "2026-12-21T02:33:05Z",
+  "when_utc": "2026-12-21T02:41:07Z",
   "python": "3.13.16",
   "platform": "Windows-11-10.0.22631-SP0",
   "base_receipt": "LAB-20261219-0001.json",
