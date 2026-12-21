@@ -74,6 +74,14 @@ uvx --from git+https://github.com/SynomosAI/lgd-lab lgd-lab check receipt.json -
 
 Browser, no install: https://synomosai.github.io/lgd-lab/
 
+The vectors in this repository, for a runner that fetches rather than clones:
+
+```
+https://raw.githubusercontent.com/SynomosAI/lgd-conformance-vectors/main/vectors.json
+```
+
+Repository: https://github.com/SynomosAI/lgd-conformance-vectors
+
 ## What this does not show
 
 - The run is **same-operator (E1)**. It is not an outsider rerun, and no vector
