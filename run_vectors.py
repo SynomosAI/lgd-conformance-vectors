@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import copy
-import os
 import hashlib
 import json
 import platform
@@ -20,7 +19,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LAB = Path(os.environ.get("LGD_LAB_DIR", str(HERE.parent / "lgd-lab" / "lab-v0")))
+LAB = Path(r"D:\deepseek-harness\default-workspace\publish\lgd-lab\lab-v0")
 if str(LAB) not in sys.path:
     sys.path.insert(0, str(LAB))
 from claim_outcome import GATE_ORDER, evaluate_claim  # noqa: E402

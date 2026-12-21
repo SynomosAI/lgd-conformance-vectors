@@ -1,0 +1,190 @@
+{
+  "schema": "lgd-redteam-it/0.1",
+  "lab_dir": "D:\\deepseek-harness\\default-workspace\\publish\\lgd-lab\\lab-v0",
+  "base_receipt": "LAB-20261219-0001.json",
+  "key_id": "lab-demo-20261220",
+  "evidence_class": "self-run, same operator (E1); not an outsider red team",
+  "attacks": [
+    {
+      "id": "A01",
+      "attack": "tampered field, old digest and signature kept",
+      "expect": "REFUSE",
+      "expect_blocking": "receipt_integrity",
+      "actual": "REFUSE",
+      "actual_blocking": "receipt_integrity",
+      "match": true
+    },
+    {
+      "id": "A02",
+      "attack": "tampered field, digest recomputed, signature kept",
+      "expect": "REFUSE",
+      "expect_blocking": "receipt_integrity",
+      "actual": "REFUSE",
+      "actual_blocking": "receipt_integrity",
+      "match": true
+    },
+    {
+      "id": "A03",
+      "attack": "signature stripped",
+      "expect": "REFUSE",
+      "expect_blocking": "receipt_integrity",
+      "actual": "REFUSE",
+      "actual_blocking": "receipt_integrity",
+      "match": true
+    },
+    {
+      "id": "A04",
+      "attack": "as_of after a window that closed",
+      "expect": "STALE",
+      "expect_blocking": "freshness",
+      "actual": "STALE",
+      "actual_blocking": "freshness",
+      "match": true
+    },
+    {
+      "id": "A05",
+      "attack": "as_of equal to valid_until (boundary)",
+      "expect": "ALLOW",
+      "expect_blocking": null,
+      "actual": "ALLOW",
+      "actual_blocking": null,
+      "match": true
+    },
+    {
+      "id": "A06",
+      "attack": "as_of missing",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "freshness",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "freshness",
+      "match": true
+    },
+    {
+      "id": "A07",
+      "attack": "valid_until missing",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "freshness",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "freshness",
+      "match": true
+    },
+    {
+      "id": "A08",
+      "attack": "inverted window",
+      "expect": "STALE",
+      "expect_blocking": "freshness",
+      "actual": "STALE",
+      "actual_blocking": "freshness",
+      "match": true
+    },
+    {
+      "id": "A09",
+      "attack": "instant with Z instead of a date",
+      "expect": "ALLOW",
+      "expect_blocking": null,
+      "actual": "ALLOW",
+      "actual_blocking": null,
+      "match": true
+    },
+    {
+      "id": "A10",
+      "attack": "instant with numeric offset",
+      "expect": "ALLOW",
+      "expect_blocking": null,
+      "actual": "ALLOW",
+      "actual_blocking": null,
+      "match": true
+    },
+    {
+      "id": "A11",
+      "attack": "wildcard in required scope",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "scope_match",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "scope_match",
+      "match": true
+    },
+    {
+      "id": "A12",
+      "attack": "homoglyph in required scope",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "scope_match",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "scope_match",
+      "match": true
+    },
+    {
+      "id": "A13",
+      "attack": "type confusion in required scope",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "scope_match",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "scope_match",
+      "match": true
+    },
+    {
+      "id": "A14",
+      "attack": "unknown evidence level E9",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "evidence_level",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "evidence_level",
+      "match": true
+    },
+    {
+      "id": "A15",
+      "attack": "lower-case evidence token e2",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "evidence_level",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "evidence_level",
+      "match": true
+    },
+    {
+      "id": "A16",
+      "attack": "independence required, receipt says not independent",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "independence",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "independence",
+      "match": true
+    },
+    {
+      "id": "A17",
+      "attack": "higher evidence level on a broken receipt",
+      "expect": "REFUSE",
+      "expect_blocking": "receipt_integrity",
+      "actual": "REFUSE",
+      "actual_blocking": "receipt_integrity",
+      "match": true
+    },
+    {
+      "id": "A18",
+      "attack": "gate order precedence after a block",
+      "expect": "REFUSE",
+      "expect_blocking": "receipt_integrity",
+      "actual": "REFUSE",
+      "actual_blocking": "receipt_integrity",
+      "match": true
+    },
+    {
+      "id": "A19",
+      "attack": "numeric as_of",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "freshness",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "freshness",
+      "match": true
+    },
+    {
+      "id": "A20",
+      "attack": "empty scope object",
+      "expect": "NOT EVALUABLE",
+      "expect_blocking": "scope_match",
+      "actual": "NOT EVALUABLE",
+      "actual_blocking": "scope_match",
+      "match": true
+    }
+  ],
+  "mismatch": 0
+}

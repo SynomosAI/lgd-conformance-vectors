@@ -1,13 +1,13 @@
 {
   "what": "C1 conformance vector suite run (LGD Lab four-value gate)",
   "suite": "lgd-lab-c1",
-  "suite_version": "2026.12.21",
-  "when_utc": "2026-12-21T02:00:41Z",
+  "suite_version": "2026.12.21-v1.1",
+  "when_utc": "2026-12-21T02:33:05Z",
   "python": "3.13.16",
   "platform": "Windows-11-10.0.22631-SP0",
   "base_receipt": "LAB-20261219-0001.json",
   "base_receipt_sha256": "01d330ac6f5a87387dc20d0319f83074549a4665c5155a2875fa3c016c649244",
-  "vectors_file_sha256": "f3f989289bc4eecd5414d1647a83491444e7ba5c3ab43d08491bc8ba4c603acc",
+  "vectors_file_sha256": "6bc1e10fa0e4d7c262b2c7c36969485c21b2ff046c5455ea0cac9c82c1759874",
   "gate_order": [
     "receipt_integrity",
     "scope_match",
@@ -16,11 +16,11 @@
     "freshness"
   ],
   "counts": {
-    "total": 25,
-    "passed": 25,
+    "total": 27,
+    "passed": 27,
     "failed": 0,
-    "positive": 10,
-    "negative": 15
+    "positive": 11,
+    "negative": 16
   },
   "failed_ids": [],
   "result": "ALL VECTORS AS EXPECTED",
@@ -998,8 +998,50 @@
     },
     {
       "id": "C1-R14",
+      "kind": "positive",
+      "intent": "an ISO 8601 instant with a Z designator is a valid as_of and is compared in UTC; the instant, not only the calendar date, is the unit",
+      "expected": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "observed": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null,
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "PASS"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R15",
       "kind": "negative",
-      "intent": "a timestamp that is not an ISO date leaves freshness unevaluated rather than assumed current",
+      "intent": "omitting the window must not default to 'still valid'",
       "expected": {
         "outcome": "NOT EVALUABLE",
         "first_blocking_gate": "freshness"
@@ -1039,9 +1081,51 @@
       "pass": true
     },
     {
-      "id": "C1-R15",
+      "id": "C1-R26",
       "kind": "negative",
-      "intent": "omitting the window must not default to 'still valid'",
+      "intent": "an impossible calendar instant stays NOT EVALUABLE; accepting instants must not mean accepting anything",
+      "expected": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness"
+      },
+      "observed": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness",
+        "gates": [
+          {
+            "name": "receipt_integrity",
+            "status": "PASS"
+          },
+          {
+            "name": "scope_match",
+            "status": "PASS"
+          },
+          {
+            "name": "evidence_level",
+            "status": "PASS"
+          },
+          {
+            "name": "independence",
+            "status": "PASS"
+          },
+          {
+            "name": "freshness",
+            "status": "NOT_EVALUATED"
+          }
+        ]
+      },
+      "checks": {
+        "outcome_matches": true,
+        "blocking_gate_matches": true,
+        "gate_order_fixed": true,
+        "later_gates_not_evaluated": true
+      },
+      "pass": true
+    },
+    {
+      "id": "C1-R27",
+      "kind": "negative",
+      "intent": "a space-separated pseudo-instant is not ISO 8601 and is not guessed at",
       "expected": {
         "outcome": "NOT EVALUABLE",
         "first_blocking_gate": "freshness"

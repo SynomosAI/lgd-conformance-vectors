@@ -1,11 +1,22 @@
 {
   "schema": "lgd-conformance-vector-suite/0.1",
   "suite": "lgd-lab-c1",
-  "version": "2026.12.21",
+  "version": "2026.12.21-v1.1",
   "base_receipt": "lgd-lab/lab-v0/receipts/LAB-20261219-0001.json",
-  "gate_order": ["receipt_integrity", "scope_match", "evidence_level", "independence", "freshness"],
-  "outcome_precedence": ["REFUSE", "NOT EVALUABLE", "STALE", "ALLOW"],
-  "note": "A vector declares the expected outcome and the expected first blocking gate. When a gate blocks, every later gate must be reported NOT_EVALUATED — not as a second refusal. Nine of the fifteen negative vectors are the negative ones that matter: an invalid request must not be accepted.",
+  "gate_order": [
+    "receipt_integrity",
+    "scope_match",
+    "evidence_level",
+    "independence",
+    "freshness"
+  ],
+  "outcome_precedence": [
+    "REFUSE",
+    "NOT EVALUABLE",
+    "STALE",
+    "ALLOW"
+  ],
+  "note": "A vector declares the expected outcome and the expected first blocking gate. When a gate blocks, every later gate must be reported NOT_EVALUATED, not as a second refusal. The negative vectors that matter most are the precedence ones: an invalid request must not be accepted. Revision history: v1.0 (2026.12.21) treated an ISO 8601 instant as NOT EVALUABLE; v1.1 supersedes that reading after red-team attacks A09/A10, and adds R26/R27 so that accepting instants does not degrade into accepting arbitrary strings.",
   "vectors": [
     {
       "id": "C1-A01",
@@ -19,9 +30,16 @@
         "require_independent": false,
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31",
-        "scope": {"subject": {"project_id": "SynomosAI/open-review-bench"}}
+        "scope": {
+          "subject": {
+            "project_id": "SynomosAI/open-review-bench"
+          }
+        }
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A02",
@@ -35,7 +53,10 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A03",
@@ -49,7 +70,10 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-20"
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A04",
@@ -63,7 +87,10 @@
         "as_of": "2026-12-31",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A05",
@@ -77,7 +104,10 @@
         "as_of": "2026-12-21",
         "valid_until": "2027-06-30"
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A06",
@@ -97,7 +127,10 @@
           }
         }
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A07",
@@ -110,9 +143,14 @@
         "require_independent": false,
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31",
-        "scope": {"origin": "ORB"}
+        "scope": {
+          "origin": "ORB"
+        }
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A08",
@@ -127,7 +165,10 @@
         "as_of": "2026-12-19",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A09",
@@ -140,9 +181,16 @@
         "require_independent": false,
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31",
-        "scope": {"instrument": {"rule_version": "uc30-record/1.1"}}
+        "scope": {
+          "instrument": {
+            "rule_version": "uc30-record/1.1"
+          }
+        }
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
     {
       "id": "C1-A10",
@@ -157,33 +205,61 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31",
         "scope": {
-          "subject": {"project_id": "SynomosAI/open-review-bench"},
-          "counts": {"PASS": 73}
+          "subject": {
+            "project_id": "SynomosAI/open-review-bench"
+          },
+          "counts": {
+            "PASS": 73
+          }
         }
       },
-      "expect": {"outcome": "ALLOW", "first_blocking_gate": null}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      }
     },
-
     {
       "id": "C1-R01",
       "kind": "negative",
       "intent": "an unsealed receipt cannot be evaluated; it is not a pass and not a refusal",
-      "receipt_ops": [{"op": "delete", "path": ["integrity"]}],
+      "receipt_ops": [
+        {
+          "op": "delete",
+          "path": [
+            "integrity"
+          ]
+        }
+      ],
       "requirement": {
         "claim_id": "C1-R01",
         "required_evidence_level": "E2",
         "require_independent": false,
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31",
-        "scope": {"subject": {"project_id": "SynomosAI/open-review-bench"}}
+        "scope": {
+          "subject": {
+            "project_id": "SynomosAI/open-review-bench"
+          }
+        }
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "receipt_integrity"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "receipt_integrity"
+      }
     },
     {
       "id": "C1-R02",
       "kind": "negative",
       "intent": "changing the claim text after sealing breaks the digest: refuse, do not argue",
-      "receipt_ops": [{"op": "set", "path": ["claim"], "value": "ORB acceptance: 73 stations, summary PASS at a different commit"}],
+      "receipt_ops": [
+        {
+          "op": "set",
+          "path": [
+            "claim"
+          ],
+          "value": "ORB acceptance: 73 stations, summary PASS at a different commit"
+        }
+      ],
       "requirement": {
         "claim_id": "C1-R02",
         "required_evidence_level": "E2",
@@ -191,13 +267,25 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "REFUSE", "first_blocking_gate": "receipt_integrity"}
+      "expect": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity"
+      }
     },
     {
       "id": "C1-R03",
       "kind": "negative",
       "intent": "raising the pass count after sealing is the classic invalid-accepted failure",
-      "receipt_ops": [{"op": "set", "path": ["counts", "PASS"], "value": 74}],
+      "receipt_ops": [
+        {
+          "op": "set",
+          "path": [
+            "counts",
+            "PASS"
+          ],
+          "value": 74
+        }
+      ],
       "requirement": {
         "claim_id": "C1-R03",
         "required_evidence_level": "E2",
@@ -205,13 +293,26 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "REFUSE", "first_blocking_gate": "receipt_integrity"}
+      "expect": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity"
+      }
     },
     {
       "id": "C1-R04",
       "kind": "negative",
       "intent": "a mutated signature is refused, even when every other field is untouched",
-      "receipt_ops": [{"op": "set", "path": ["integrity", "signature", "signature"], "value": "BWCrzFQC7RnTz84oLx0PCRhP+w2pt5rtb2LaZj5xgiGnJ7E+wrjJc6jj+gCCjD/pPM7VISB80fupiXp4Tf8eDg=="}],
+      "receipt_ops": [
+        {
+          "op": "set",
+          "path": [
+            "integrity",
+            "signature",
+            "signature"
+          ],
+          "value": "BWCrzFQC7RnTz84oLx0PCRhP+w2pt5rtb2LaZj5xgiGnJ7E+wrjJc6jj+gCCjD/pPM7VISB80fupiXp4Tf8eDg=="
+        }
+      ],
       "requirement": {
         "claim_id": "C1-R04",
         "required_evidence_level": "E2",
@@ -219,13 +320,24 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "REFUSE", "first_blocking_gate": "receipt_integrity"}
+      "expect": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity"
+      }
     },
     {
       "id": "C1-R05",
       "kind": "negative",
       "intent": "upgrading the evidence level in an unsealed copy is refused before the level gate is even reached — this is the precedence case",
-      "receipt_ops": [{"op": "set", "path": ["evidence_level"], "value": "E4"}],
+      "receipt_ops": [
+        {
+          "op": "set",
+          "path": [
+            "evidence_level"
+          ],
+          "value": "E4"
+        }
+      ],
       "requirement": {
         "claim_id": "C1-R05",
         "required_evidence_level": "E4",
@@ -233,7 +345,10 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "REFUSE", "first_blocking_gate": "receipt_integrity"}
+      "expect": {
+        "outcome": "REFUSE",
+        "first_blocking_gate": "receipt_integrity"
+      }
     },
     {
       "id": "C1-R06",
@@ -246,9 +361,16 @@
         "require_independent": false,
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31",
-        "scope": {"subject": {"commit_sha": "0000000000000000000000000000000000000000"}}
+        "scope": {
+          "subject": {
+            "commit_sha": "0000000000000000000000000000000000000000"
+          }
+        }
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "scope_match"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match"
+      }
     },
     {
       "id": "C1-R07",
@@ -261,9 +383,16 @@
         "require_independent": false,
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31",
-        "scope": {"subject": {"region": "eu-west-1"}}
+        "scope": {
+          "subject": {
+            "region": "eu-west-1"
+          }
+        }
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "scope_match"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match"
+      }
     },
     {
       "id": "C1-R08",
@@ -278,7 +407,10 @@
         "valid_until": "2026-12-31",
         "scope": {}
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "scope_match"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "scope_match"
+      }
     },
     {
       "id": "C1-R09",
@@ -292,7 +424,10 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "evidence_level"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level"
+      }
     },
     {
       "id": "C1-R10",
@@ -307,7 +442,10 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "evidence_level"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level"
+      }
     },
     {
       "id": "C1-R11",
@@ -321,7 +459,10 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "evidence_level"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "evidence_level"
+      }
     },
     {
       "id": "C1-R12",
@@ -335,7 +476,10 @@
         "as_of": "2026-12-20",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "independence"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "independence"
+      }
     },
     {
       "id": "C1-R13",
@@ -349,12 +493,15 @@
         "as_of": "2027-01-15",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "STALE", "first_blocking_gate": "freshness"}
+      "expect": {
+        "outcome": "STALE",
+        "first_blocking_gate": "freshness"
+      }
     },
     {
       "id": "C1-R14",
-      "kind": "negative",
-      "intent": "a timestamp that is not an ISO date leaves freshness unevaluated rather than assumed current",
+      "kind": "positive",
+      "intent": "an ISO 8601 instant with a Z designator is a valid as_of and is compared in UTC; the instant, not only the calendar date, is the unit",
       "receipt_ops": [],
       "requirement": {
         "claim_id": "C1-R14",
@@ -363,7 +510,16 @@
         "as_of": "2026-12-20T09:00:00Z",
         "valid_until": "2026-12-31"
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "freshness"}
+      "expect": {
+        "outcome": "ALLOW",
+        "first_blocking_gate": null
+      },
+      "supersedes": {
+        "vector": "C1-R14",
+        "suite_version": "2026.12.21",
+        "reason": "v1.0 asserted that an instant was NOT EVALUABLE. Red-team attacks A09/A10 showed that this contradicts the time-binding claim in the FG-TIDA contributions, where the unit is the instant of signing. v1.1 supersedes the v1.0 reading; v1.0 remains retrievable by tag and is not silently rewritten.",
+        "change": "negative -> positive; expectation NOT EVALUABLE -> ALLOW"
+      }
     },
     {
       "id": "C1-R15",
@@ -376,7 +532,56 @@
         "require_independent": false,
         "as_of": "2026-12-20"
       },
-      "expect": {"outcome": "NOT EVALUABLE", "first_blocking_gate": "freshness"}
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness"
+      }
+    },
+    {
+      "id": "C1-R26",
+      "kind": "negative",
+      "intent": "an impossible calendar instant stays NOT EVALUABLE; accepting instants must not mean accepting anything",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R26",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-13-45T00:00:00Z",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness"
+      }
+    },
+    {
+      "id": "C1-R27",
+      "kind": "negative",
+      "intent": "a space-separated pseudo-instant is not ISO 8601 and is not guessed at",
+      "receipt_ops": [],
+      "requirement": {
+        "claim_id": "C1-R27",
+        "required_evidence_level": "E2",
+        "require_independent": false,
+        "as_of": "2026-12-20 09:00",
+        "valid_until": "2026-12-31"
+      },
+      "expect": {
+        "outcome": "NOT EVALUABLE",
+        "first_blocking_gate": "freshness"
+      }
+    }
+  ],
+  "revisions": [
+    {
+      "version": "2026.12.21",
+      "status": "superseded-by-v1.1",
+      "note": "C1-R14 asserted that an ISO 8601 instant is NOT EVALUABLE."
+    },
+    {
+      "version": "2026.12.21-v1.1",
+      "status": "current",
+      "note": "C1-R14 becomes a positive vector (instant compared in UTC); C1-R26 and C1-R27 added. Totals: 27 vectors = 11 positive + 16 negative."
     }
   ]
 }
